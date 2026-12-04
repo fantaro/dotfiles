@@ -78,6 +78,18 @@ end, { noremap = true, desc = "Faster macro execution" })
 map("n", "ZZ", "<NOP>")
 map("n", "ZQ", "<NOP>")
 
+-- Disable middle mouse paste
+local middle_mouse_keys = {
+  "<MiddleMouse>",
+  "<2-MiddleMouse>",
+  "<3-MiddleMouse>",
+  "<4-MiddleMouse>",
+}
+
+for _, key in ipairs(middle_mouse_keys) do
+  vim.keymap.set({ "n", "v", "o", "i" }, key, "<Nop>", { desc = "Disable middle mouse paste" })
+end
+
 -- Leader key mappings -------------------------------------------
 -- Select entire buffer
 map("n", "<leader>a", "ggVG", { desc = "Select all" })
