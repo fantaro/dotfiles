@@ -74,6 +74,14 @@ map('n', '@', function()
 	print("Macro end !")
 end, { noremap = true, desc = "Faster macro execution" })
 
+-- Auto-escape / and ? in search mode
+map("c", "/", function()
+	return vim.fn.getcmdtype() == "/" and "\\/" or "/"
+end, { expr = true, desc = "Auto-escape / in forward search" })
+map("c", "?", function()
+	return vim.fn.getcmdtype() == "?" and "\\?" or "?"
+end, { expr = true, desc = "Auto-escape ? in backward search" })
+
 -- Disable dangerous quit shortcuts
 map("n", "ZZ", "<NOP>")
 map("n", "ZQ", "<NOP>")
@@ -85,9 +93,8 @@ local middle_mouse_keys = {
   "<3-MiddleMouse>",
   "<4-MiddleMouse>",
 }
-
 for _, key in ipairs(middle_mouse_keys) do
-  vim.keymap.set({ "n", "v", "o", "i" }, key, "<Nop>", { desc = "Disable middle mouse paste" })
+  map({ "n", "v", "o", "i" }, key, "<Nop>", { desc = "Disable middle mouse paste" })
 end
 
 -- Leader key mappings -------------------------------------------
