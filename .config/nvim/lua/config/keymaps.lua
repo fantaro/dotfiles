@@ -12,7 +12,7 @@
        ~~~~                   \__\/
 --]]
 
--- Last Change : 2026-03-31
+-- Last Change : 2026-12-05
 --  Maintainer : 樊 振剛（ハン シンゴウ）
 --        Mail : fantaro@gmail.com
 --      Github : https://github.com/fantaro
@@ -94,3 +94,11 @@ map("v", "<leader>y", "\"+y", { desc = "Copy to system clipboard." })
 -- Paste from system clipboard
 map({"n", "v", "o"}, "<leader>p", "\"+gP", { desc = "Paste from system clipboard." })
 map({"i", "c"}, "<leader>p", "<C-r>+", { desc = "Paste from system clipboard." })
+
+-- Move line down and up
+map("n", "<Leader>j", ":m .+1<CR>==", { silent = true, desc = "Move line down" })
+map("n", "<Leader>k", ":m .-2<CR>==", { silent = true, desc = "Move line up" })
+map("i", "<Leader>j", "<Esc>:m .+1<CR>==gi", { silent = true, desc = "Move line down in insert mode" })
+map("i", "<Leader>k", "<Esc>:m .-2<CR>==gi", { silent = true, desc = "Move line up in insert mode" })
+map("v", "<Leader>j", ":m '>+1<CR>gv=gv", { silent = true, desc = "Move selection down" })
+map("v", "<Leader>k", ":m '<-2<CR>gv=gv", { silent = true, desc = "Move selection up" })
