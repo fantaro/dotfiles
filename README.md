@@ -320,6 +320,7 @@
 │   │   ├── vfs.toml
 │   │   └── yazi.toml
 │   ├── zed
+│   │   ├── keymap.json
 │   │   └── settings.json
 │   ├── zellij
 │   │   ├── themes
