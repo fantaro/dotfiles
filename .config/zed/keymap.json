@@ -1,118 +1,70 @@
 [
   // =========================================================================
-  // 1. Normal 模式
+  // 1. Normal
   // =========================================================================
   {
     "context": "Editor && vim_mode == normal && !VimWaiting && !menu",
     "bindings": {
-      // 新建标签页 (F2)
       "f2": "workspace::NewFile",
-
-      // 切换侧边文件树 (保留你 Vim 的 F3 习惯；Zed 原生暂不支持 Neovim 的拼写检查切换)
       "f3": "project_panel::ToggleFocus",
-
-      // 交互式搜索与替换 (F4)
       "f4": "buffer_search::DeployReplace",
-
-      // 全局项目搜索 (保留 Vim 的 F5)
       "f5": "workspace::NewSearch",
-
-      // 切换相对行号 (F8)
       "f8": "editor::ToggleRelativeLineNumbers",
-
-      // 最近打开文件 / 大纲符号 (保留 Vim 的 F10 / F11)
       "f10": "file_finder::Toggle",
       "f11": "outline_panel::ToggleFocus",
-
-      // 窗口/分屏焦点移动 (Ctrl+hjkl)
       "ctrl-h": "workspace::ActivatePaneLeft",
       "ctrl-j": "workspace::ActivatePaneDown",
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-l": "workspace::ActivatePaneRight",
-
-      // 关闭当前标签页 (Ctrl+w)
       "ctrl-w": "pane::CloseActiveItem",
-
-      // 全选 (,a)
       ", a": "editor::SelectAll",
-
-      // 移动当前行上下 (,j / ,k)
       ", j": "editor::MoveLineDown",
       ", k": "editor::MoveLineUp",
-
-      // 取消搜索高亮 (Esc Esc)
-      "escape escape": "vim::ClearSearchHighlight",
-
-      // 禁用危险退出键 (ZZ / ZQ)
-      "z z": "vim::Noop",
-      "z q": "vim::Noop",
-
-      // Sneak 字符跳转 (,s)
       ", s": "vim::PushSneak"
     }
   },
 
   // =========================================================================
-  // 2. Normal + Visual + Operator-pending 共享 (对应 Neovim 的 {"n", "v", "o"})
+  // 2. Normal + Visual + Operator-pending
   // =========================================================================
   {
     "context": "Editor && (vim_mode == normal || vim_mode == visual || vim_mode == operator) && !VimWaiting && !menu",
     "bindings": {
-      // 滚动 (Space / Shift+Space)
-      "space": "editor::ScrollDown",
-      "shift-space": "editor::ScrollUp",
-
-      // 行首非空字符 / 行末 (,h / ,l)
       ", h": "vim::FirstNonWhitespace",
       ", l": "vim::EndOfLine",
-
-      // 从系统剪贴板粘贴 (,p)
       ", p": "editor::Paste"
     }
   },
 
   // =========================================================================
-  // 3. Visual 模式专属
+  // 3. Visual
   // =========================================================================
   {
     "context": "Editor && vim_mode == visual && !VimWaiting && !menu",
     "bindings": {
-      // 交互式替换 (F4)
       "f4": "buffer_search::DeployReplace",
-
-      // 复制到系统剪贴板 (,y)
-      ", y": "editor::Copy",
-
-      // 移动选中行上下 (,j / ,k)
       ", j": "editor::MoveLineDown",
       ", k": "editor::MoveLineUp",
-
-      // 连续缩进 (> / <)
       ">": "editor::Indent",
       "<": "editor::Outdent",
-
-      // 禁用中键粘贴
-      "middle_mouse": "vim::Noop"
+      ", y": "editor::Copy"
     }
   },
 
   // =========================================================================
-  // 4. Insert 模式
+  // 4. Insert
   // =========================================================================
   {
     "context": "Editor && vim_mode == insert && !menu",
     "bindings": {
-      // 插入模式下从系统剪贴板粘贴 (,p)
-      ", p": "editor::Paste",
-
-      // 插入模式下移动当前行上下 (,j / ,k)
       ", j": "editor::MoveLineDown",
-      ", k": "editor::MoveLineUp"
+      ", k": "editor::MoveLineUp",
+      ", p": "editor::Paste"
     }
   },
 
   // =========================================================================
-  // 5. 搜索栏 / 命令面板 / 菜单导航 (对应 Neovim Command-line 模式的 Ctrl+hjkl)
+  // 5. BufferSearchBar + CommandPalette + Picker
   // =========================================================================
   {
     "context": "(BufferSearchBar || CommandPalette || Picker) && !menu",
