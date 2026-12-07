@@ -7,7 +7,11 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "cursor_blink": false,
   "vim": {
+    "gdefault": true,
+    "use_smartcase_find": true,
+    "use_system_clipboard": "never",
     "toggle_relative_line_numbers": true
   },
   "vim_mode": true,
@@ -58,8 +62,8 @@
     "restore_unsaved_buffers": false,
     "trust_all_worktrees": true
   },
-  "icon_theme": "Catppuccin Macchiato",
+  "icon_theme": "Material Icon Theme",
   "ui_font_size": 18.0,
   "buffer_font_size": 16.0,
-  "theme": "Catppuccin Macchiato",
+  "theme": "Gruvbox Dark",
 }
