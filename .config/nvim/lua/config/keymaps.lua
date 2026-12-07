@@ -61,7 +61,7 @@ map({"n", "v", "o"}, "<Space>", "5<C-e>")
 map({"n", "v", "o"}, "<S-Space>", "5<C-y>")
 
 -- Execute macros with lazyredraw for better performance
-map('n', '@', function()
+map("n", "@", function()
 	print("Macro start !")
     local count = vim.v.count1
     local register = vim.fn.getcharstr()
