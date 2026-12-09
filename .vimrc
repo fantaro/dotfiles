@@ -12,7 +12,7 @@
 "   \__\::::/      \__\/      \  \:\
 "       ~~~~                   \__\/
 
-" Last Change : 2026-07-28
+" Last Change : 2026-12-09
 "  Maintainer : 樊 振剛（ハン シンゴウ）
 "        Mail : fantaro@gmail.com
 "      Github : https://github.com/fantaro
@@ -173,8 +173,8 @@ set formatoptions+=mM
 " テキスト内の数をコマンド CTRL-A や CTRL-X で増減させる設定
 set nrformats=
 
-" 矩形選択で自由に移動する
-set virtualedit=block
+" 行末の1文字先までカーソルを移動できるようにする
+set virtualedit=onemore
 
 " コマンド実行中に画面を描画しない
 set lazyredraw

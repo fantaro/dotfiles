@@ -12,7 +12,7 @@
        ~~~~                   \__\/
 --]]
 
--- Last Change : 2026-11-16
+-- Last Change : 2026-12-09
 --  Maintainer : 樊 振剛（ハン シンゴウ）
 --        Mail : fantaro@gmail.com
 --      Github : https://github.com/fantaro
@@ -40,4 +40,5 @@ vim.opt.jumpoptions = "stack"
 vim.opt.shiftwidth = 4
 vim.opt.spelllang = { "en", "cjk" }
 vim.opt.tabstop = 4
+vim.opt.virtualedit = "onemore"
 vim.opt.wrapscan = false
