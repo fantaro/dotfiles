@@ -81,9 +81,14 @@
   // 6. Terminal
   // =========================================================================
   {
-    "context": "Terminal",
+    "context": "Terminal && selection",
     "unbind": {
       "ctrl-c": "terminal::Copy",
+    },
+  },
+  {
+    "context": "Terminal",
+    "unbind": {
       "ctrl-v": "terminal::Paste"
     }
   }
