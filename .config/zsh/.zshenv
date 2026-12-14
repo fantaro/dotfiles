@@ -9,7 +9,11 @@ export XDG_STATE_HOME="$HOME/.local/state"
 
 # ---------- Editor ----------
 # Default editor used by git, crontab, sudoedit, etc.
-export EDITOR=/usr/bin/nvim
+if command -v nvim >/dev/null 2>&1; then
+  export EDITOR=/usr/bin/nvim
+elif command -v vim >/dev/null 2>&1; then
+  export EDITOR=/usr/bin/vim
+fi
 export SUDO_EDITOR=$EDITOR
 export VISUAL=$EDITOR
 
