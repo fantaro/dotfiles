@@ -32,7 +32,27 @@
     "bindings": {
       ", h": "vim::FirstNonWhitespace",
       ", l": "vim::EndOfLine",
-      ", p": "editor::Paste"
+      ", p": "editor::Paste",
+      "space": [
+        "action::Sequence",
+        [
+          "vim::LineDown",
+          "vim::LineDown",
+          "vim::LineDown",
+          "vim::LineDown",
+          "vim::LineDown"
+        ]
+      ],
+      "shift-space": [
+        "action::Sequence",
+        [
+          "vim::LineUp",
+          "vim::LineUp",
+          "vim::LineUp",
+          "vim::LineUp",
+          "vim::LineUp"
+        ]
+      ]
     }
   },
 
