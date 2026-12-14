@@ -47,7 +47,7 @@
       ", k": "editor::MoveLineUp",
       ">": "editor::Indent",
       "<": "editor::Outdent",
-      ", y": "editor::Copy"
+      ", y": ["workspace::SendKeystrokes", "\" + y"]
     }
   },
 
